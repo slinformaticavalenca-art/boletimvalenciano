@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boletim Valenciano</title>
+<meta name="description" content="Comércios, serviços e anúncios de Valença em um só lugar.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E7C86">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boletim">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boletim Valenciano">
+<meta property="og:description" content="Comércios, serviços e anúncios de Valença em um só lugar.">
+<meta property="og:url" content="https://boletimvalenciano.com.br/">
+<meta property="og:image" content="https://boletimvalenciano.com.br/og-image.png">
+<link rel="canonical" href="https://boletimvalenciano.com.br/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #E4E8ED;
+  display: flex; align-items: center; justify-content: center;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-theme="dark"] { background: #05080C; }
+#app { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+@media (min-width: 600px) {
+  #app {
+    width: 390px;
+    height: min(844px, calc(100vh - 48px)); height: min(844px, calc(100dvh - 48px));
+    border-radius: 36px;
+    box-shadow: 0 24px 64px rgba(15, 23, 34, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  }
+}
+#app * { scrollbar-width: thin; }
+button { font-family: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #0E7C86; outline-offset: 2px;
+}
+input::placeholder, textarea::placeholder { color: #66788F; opacity: 1; }
+select, input, textarea { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">Ative o JavaScript para usar o Boletim Valenciano.</p></noscript>
+
+<template id="tpl">
+<div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: {{t.bg}}; color: {{t.fg}}">
+
+<!-- ============ LOGIN ============ -->
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div data-key="login" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 56px 24px 32px 24px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 32px; text-align: center">
+<svg width="88" height="88" viewBox="0 0 84 84" role="img" aria-label="Logotipo do Boletim Valenciano"><rect width="84" height="84" rx="24" fill="{{t.brand}}"></rect><path d="M42 68S22 51 22 37a20 20 0 0 1 40 0c0 14-20 31-20 31z" fill="{{t.onBrand}}"></path><path d="M33 31h18 M33 38h18 M33 45h11" stroke="{{t.brand}}" stroke-width="3.2" stroke-linecap="round" fill="none"></path></svg>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Boletim Valenciano</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: {{t.label}}">Comércios, serviços e anúncios de Valença em um só lugar.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">E-mail</span>
+<input type="email" autocomplete="email" placeholder="voce@email.com" value="{{email}}" onInput="{{onEmail}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px">
+<label for="senha-login" style="font-size: 14px; font-weight: 600">Senha</label>
+<button onClick="{{togglePass}}" style="min-height: 36px; padding: 0 4px; border: none; background: none; cursor: pointer; font-size: 14px; font-weight: 600; color: {{t.link}}">{{passToggleText}}</button>
+</div>
+<input id="senha-login" type="{{passType}}" autocomplete="current-password" placeholder="Sua senha" value="{{pass}}" onInput="{{onPass}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</div>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 14px; font-weight: 500; color: {{t.danger}}">{{err}}</p>
+</sc-if>
+<button onClick="{{doLogin}}" style="height: 52px; border: none; border-radius: 14px; cursor: pointer; background: {{t.brand}}; color: {{t.onBrand}}; font-size: 16px; font-weight: 600">Entrar</button>
+<button onClick="{{forgot}}" style="min-height: 44px; border: none; background: none; cursor: pointer; font-size: 15px; font-weight: 600; color: {{t.link}}">Esqueci minha senha</button>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; margin: 8px 0 16px 0; color: {{t.label}}; font-size: 13px">
+<div style="flex: 1; height: 1px; background: {{t.border}}"></div>ou<div style="flex: 1; height: 1px; background: {{t.border}}"></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{guest}}" style="height: 52px; border: 1.5px solid {{t.brand}}; border-radius: 14px; cursor: pointer; background: none; color: {{t.link}}; font-size: 16px; font-weight: 600">Entrar como visitante</button>
+<button onClick="{{toSignup}}" style="height: 52px; border: none; border-radius: 14px; cursor: pointer; background: {{t.search}}; color: {{t.fg}}; font-size: 16px; font-weight: 600">Criar conta</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ CADASTRO ============ -->
+<sc-if value="{{isSignup}}" hint-placeholder-val="{{ false }}">
+<div data-key="signup" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 20px 24px 32px 24px">
+<button onClick="{{toLogin}}" aria-label="Voltar para o login" style="width: 44px; height: 44px; margin-left: -12px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<h1 style="margin: 8px 0 6px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Criar conta</h1>
+<p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.5; color: {{t.label}}">Leva menos de um minuto.</p>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Nome</span>
+<input type="text" autocomplete="name" placeholder="Seu nome" value="{{sName}}" onInput="{{onSName}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">E-mail</span>
+<input type="email" autocomplete="email" placeholder="voce@email.com" value="{{sEmail}}" onInput="{{onSEmail}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Senha (mínimo 6 caracteres)</span>
+<input type="password" autocomplete="new-password" placeholder="Crie uma senha" value="{{sPass}}" onInput="{{onSPass}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 14px; font-weight: 500; color: {{t.danger}}">{{err}}</p>
+</sc-if>
+<button onClick="{{doSignup}}" style="height: 52px; border: none; border-radius: 14px; cursor: pointer; background: {{t.brand}}; color: {{t.onBrand}}; font-size: 16px; font-weight: 600">Criar conta</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ INÍCIO ============ -->
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+<div data-key="home" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 20px 16px 104px 16px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<svg width="34" height="34" viewBox="0 0 84 84" aria-hidden="true" style="flex-shrink: 0"><rect width="84" height="84" rx="24" fill="{{t.brand}}"></rect><path d="M42 68S22 51 22 37a20 20 0 0 1 40 0c0 14-20 31-20 31z" fill="{{t.onBrand}}"></path><path d="M33 31h18 M33 38h18 M33 45h11" stroke="{{t.brand}}" stroke-width="3.2" stroke-linecap="round" fill="none"></path></svg>
+<span style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em">Boletim Valenciano</span>
+</div>
+<button onClick="{{openProfile}}" aria-label="Abrir meu perfil" style="width: 44px; height: 44px; flex-shrink: 0; border: none; border-radius: 22px; cursor: pointer; background: {{t.search}}; color: {{t.fg}}; font-size: 18px; font-weight: 700">{{initial}}</button>
+</div>
+<div style="margin: 14px 0 16px 0">
+<div style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Olá, {{displayName}}</div>
+<div style="font-size: 14px; color: {{t.label}}">O que você procura hoje?</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px">
+<label style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 14px; background: {{t.search}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 .01 0 M20 20l-4-4"></path></svg>
+<input type="search" aria-label="Pesquisar categorias" placeholder="Pesquisar" value="{{query}}" onInput="{{onQuery}}" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: inherit; font-size: 17px; color: {{t.fg}}">
+</label>
+<button aria-label="Alternar tema claro e escuro" onClick="{{toggleTheme}}" style="width: 48px; height: 48px; flex-shrink: 0; border: none; border-radius: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; background: {{t.brand}}">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{t.onBrand}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+</button>
+</div>
+
+<sc-if value="{{showBanners}}" hint-placeholder-val="{{ true }}">
+<div style="margin: 0 -16px 22px -16px; padding: 0 16px 4px 16px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px">
+<sc-for list="{{banners}}" as="b" hint-placeholder-count="3">
+<button onClick="{{b.onTap}}" style="flex: 0 0 272px; scroll-snap-align: start; min-height: 104px; box-sizing: border-box; padding: 16px; border: none; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; background: {{b.bg}}; color: #FFFFFF">
+<div aria-hidden="true" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.d}}"></path></svg>
+</div>
+<div style="min-width: 0">
+<div style="font-size: 16px; font-weight: 700; line-height: 1.25">{{b.title}}</div>
+<div style="margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.35">{{b.sub}}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-for list="{{homeSections}}" as="sec" hint-placeholder-count="3">
+<div style="margin-bottom: 18px">
+<h2 style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em"><span aria-hidden="true" style="width: 10px; height: 10px; flex-shrink: 0; border-radius: 5px; background: {{sec.ink}}"></span>{{sec.title}}</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 2px; row-gap: 4px; align-items: start">
+<sc-for list="{{sec.items}}" as="it" hint-placeholder-count="5">
+<button onClick="{{it.onTap}}" style="min-height: 96px; box-sizing: border-box; padding: 6px 1px; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; color: {{t.fg}}">
+<div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: {{it.tint}}; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{it.ink}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.d}}"></path></svg>
+</div>
+<span style="font-size: 11px; line-height: 1.25; font-weight: 500; text-align: center; overflow-wrap: anywhere; hyphens: auto">{{it.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+
+<sc-if value="{{homeEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 24px 0; text-align: center; font-size: 15px; line-height: 1.5; color: {{t.label}}">Nada encontrado para essa busca. Tente outra palavra.</p>
+</sc-if>
+
+<sc-if value="{{showQuick}}" hint-placeholder-val="{{ true }}">
+<div>
+<h2 style="margin: 0 0 10px 0; font-size: 19px; font-weight: 600; letter-spacing: -0.01em">Serviços Rápidos</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="4">
+<button onClick="{{q.onTap}}" style="min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid {{t.border}}; border-radius: 22px; background: {{t.search}}; color: {{t.fg}}; font-size: 14px; font-weight: 500; cursor: pointer">{{q.name}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ CATEGORIAS ============ -->
+<sc-if value="{{isCats}}" hint-placeholder-val="{{ false }}">
+<div data-key="cats" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 24px 16px 104px 16px">
+<h1 style="margin: 0 0 16px 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Categorias</h1>
+<label style="height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 14px; background: {{t.search}}; margin-bottom: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 .01 0 M20 20l-4-4"></path></svg>
+<input type="search" aria-label="Buscar categoria" placeholder="Buscar categoria" value="{{query}}" onInput="{{onQuery}}" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<sc-for list="{{catSections}}" as="sec" hint-placeholder-count="3">
+<div>
+<h2 style="margin: 18px 0 4px 0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.label}}">{{sec.title}}</h2>
+<sc-for list="{{sec.rows}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.onTap}}" style="width: 100%; min-height: 60px; box-sizing: border-box; padding: 8px 0; border: none; border-bottom: 1px solid {{t.border}}; background: none; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; color: {{t.fg}}">
+<div aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: {{r.tint}}; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{r.ink}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.d}}"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 16px; font-weight: 600">{{r.name}}</div>
+<div style="font-size: 13px; color: {{t.label}}">{{r.count}}</div>
+</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{catsEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 32px 0; text-align: center; font-size: 15px; color: {{t.label}}">Nenhuma categoria encontrada.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ LISTA ============ -->
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div data-key="list" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 20px 16px 104px 16px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px">
+<button onClick="{{backFromList}}" aria-label="Voltar" style="width: 44px; height: 44px; flex-shrink: 0; margin-left: -8px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<div style="flex: 1; min-width: 0">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">{{listTitle}}</h1>
+<p style="margin: 2px 0 0 0; font-size: 13px; color: {{t.label}}">{{listCount}}</p>
+</div>
+</div>
+<label style="height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 14px; background: {{t.search}}; margin-bottom: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 .01 0 M20 20l-4-4"></path></svg>
+<input type="search" aria-label="Buscar nesta categoria" placeholder="Buscar nesta categoria" value="{{query}}" onInput="{{onQuery}}" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<sc-if value="{{showChips}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; margin-bottom: 16px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+<button onClick="{{c.onTap}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; box-sizing: border-box; padding: 0 16px; border: none; border-radius: 22px; cursor: pointer; font-size: 14px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}">{{c.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{listCards}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.open}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px; box-sizing: border-box; border: 1px solid {{t.border}}; border-radius: 18px; background: {{t.card}}; box-shadow: {{t.shadow}}; text-align: left; cursor: pointer; color: {{t.fg}}">
+<div aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: {{p.tint}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">{{p.initial}}</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.25">{{p.name}}</span>
+<span style="font-size: 13px; line-height: 1.35; color: {{t.label}}">{{p.tags}}</span>
+<span style="align-self: flex-start; margin-top: 2px; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; background: {{p.badgeBg}}; color: {{p.badgeFg}}">{{p.status}}</span>
+</div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 32px 0; text-align: center; font-size: 15px; line-height: 1.5; color: {{t.label}}">Nada encontrado por aqui.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ DETALHE ============ -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div data-key="detail" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding-bottom: 112px">
+<div style="position: relative; width: 100%; height: 220px">
+<div data-picture-slot style="position: absolute; inset: 0; background: {{t.avatar}}; color: {{t.avatarFg}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">Foto</div>
+<button onClick="{{backFromDetail}}" aria-label="Voltar" style="position: absolute; top: 16px; left: 16px; width: 44px; height: 44px; border: none; border-radius: 22px; cursor: pointer; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(15, 23, 34, 0.25)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<button onClick="{{d.share}}" aria-label="Compartilhar" style="position: absolute; top: 16px; right: 68px; width: 44px; height: 44px; border: none; border-radius: 22px; cursor: pointer; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(15, 23, 34, 0.25)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4 M8 8l4-4 4 4 M5 13v6h14v-6"></path></svg>
+</button>
+<button onClick="{{d.toggleFav}}" aria-label="{{d.favLabel}}" aria-pressed="{{d.isFav}}" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: none; border-radius: 22px; cursor: pointer; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(15, 23, 34, 0.25)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="{{d.heartFill}}" stroke="#B42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"></path></svg>
+</button>
+</div>
+
+<div style="padding: 20px 16px 0 16px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2">{{d.name}}</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; background: {{d.tint}}; color: {{d.ink}}">{{d.cat}}</span>
+<span style="padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; background: {{d.badgeBg}}; color: {{d.badgeFg}}">{{d.statusText}}</span>
+</div>
+</div>
+
+<div style="margin: 20px 16px 0 16px; border: 1px solid {{t.border}}; border-radius: 16px; overflow: hidden">
+<sc-for list="{{d.rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid {{t.border}}">
+<div aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: {{t.tint}}; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.d}}"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 12px; font-weight: 500; color: {{t.label}}">{{r.label}}</div>
+<div style="font-size: 15px; line-height: 1.35; font-weight: 500">{{r.value}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="padding: 24px 16px 0 16px">
+<h2 style="margin: 0 0 8px 0; font-size: 18px; font-weight: 600">Sobre</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{t.label}}">{{d.about}}</p>
+</div>
+
+<div style="padding: 24px 16px 0 16px">
+<h2 style="margin: 0 0 10px 0; font-size: 18px; font-weight: 600">{{d.chipsTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{d.chips}}" as="c" hint-placeholder-count="3">
+<span style="padding: 8px 14px; border-radius: 18px; font-size: 14px; font-weight: 500; background: {{t.search}}">{{c.name}}</span>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{d.showMap}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 24px 16px 0 16px">
+<h2 style="margin: 0 0 10px 0; font-size: 18px; font-weight: 600">Localização</h2>
+<div style="position: relative; width: 100%; height: 140px; border-radius: 16px; overflow: hidden">
+<div data-picture-slot style="position: absolute; inset: 0; background: {{t.avatar}}; color: {{t.avatarFg}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">Mapa</div>
+</div>
+<button onClick="{{d.route}}" style="width: 100%; margin-top: 12px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid {{t.brand}}; border-radius: 14px; background: none; cursor: pointer; font-size: 15px; font-weight: 600; color: {{t.link}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg>
+Como chegar
+</button>
+</div>
+</sc-if>
+
+<div style="padding: 20px 16px 0 16px">
+<button onClick="{{d.report}}" style="min-height: 44px; padding: 0; border: none; background: none; cursor: pointer; font-size: 14px; font-weight: 600; color: {{t.label}}; text-decoration: underline">Informar um problema neste cadastro</button>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 12px 16px 16px 16px; display: flex; gap: 12px; background: {{t.bg}}; border-top: 1px solid {{t.border}}">
+<button onClick="{{d.call}}" style="flex: 1; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid {{t.brand}}; border-radius: 14px; background: none; cursor: pointer; font-size: 16px; font-weight: 600; color: {{t.link}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+Ligar
+</button>
+<sc-if value="{{d.hasWa}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{d.wa}}" style="flex: 1; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 14px; background: #15803D; cursor: pointer; font-size: 16px; font-weight: 600; color: #FFFFFF">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.5z"></path></svg>
+WhatsApp
+</button>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ SEJA PARCEIRO ============ -->
+<sc-if value="{{isPartner}}" hint-placeholder-val="{{ false }}">
+<div data-key="partner" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 24px 16px 104px 16px">
+<sc-if value="{{pSent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 72px 16px 0 16px; text-align: center">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 36px; background: #DCFCE7; display: flex; align-items: center; justify-content: center">
+<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+</div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">Cadastro enviado!</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{t.label}}">Recebemos os dados de <strong>{{pNameShown}}</strong>. Depois da análise, seu negócio aparece na lista da categoria escolhida.</p>
+<button onClick="{{partnerDone}}" style="margin-top: 12px; width: 100%; height: 52px; border: none; border-radius: 14px; cursor: pointer; background: {{t.brand}}; color: {{t.onBrand}}; font-size: 16px; font-weight: 600">Voltar ao início</button>
+</div>
+</sc-if>
+<sc-if value="{{pForm}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0 0 8px 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Seja Parceiro</h1>
+<p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.5; color: {{t.label}}">Cadastre seu negócio e seja encontrado por quem mora na cidade.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px">
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5 9-10"></path></svg>
+{{b.text}}
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Nome do negócio</span>
+<input type="text" placeholder="Ex.: Mercadinho do Bairro" value="{{pName}}" onInput="{{onPName}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Categoria</span>
+<select value="{{pCat}}" onChange="{{onPCat}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+<option value="">Selecione a categoria</option>
+<option data-for="catOptions" data-as="o" value="{{o.id}}">{{o.name}}</option>
+</select>
+</label>
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Telefone / WhatsApp</span>
+<input type="tel" placeholder="(24) 90000-0000" value="{{pPhone}}" onInput="{{onPPhone}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Endereço</span>
+<input type="text" placeholder="Rua, número e bairro" value="{{pAddr}}" onInput="{{onPAddr}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}">
+</label>
+<label style="display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600">Descrição</span>
+<textarea placeholder="Conte o que você oferece" value="{{pDesc}}" onInput="{{onPDesc}}" style="width: 100%; height: 96px; box-sizing: border-box; padding: 14px 16px; border: 1.5px solid {{t.border}}; border-radius: 14px; background: {{t.search}}; font-family: inherit; font-size: 16px; color: {{t.fg}}; resize: none"></textarea>
+</label>
+<sc-if value="{{pErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 14px; font-weight: 500; color: {{t.danger}}">{{pErr}}</p>
+</sc-if>
+<button onClick="{{sendPartner}}" style="height: 52px; border: none; border-radius: 14px; cursor: pointer; background: {{t.brand}}; color: {{t.onBrand}}; font-size: 16px; font-weight: 600">Enviar cadastro</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ SUPORTE ============ -->
+<sc-if value="{{isSupport}}" hint-placeholder-val="{{ false }}">
+<div data-key="support" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 24px 16px 104px 16px">
+<h1 style="margin: 0 0 6px 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Suporte</h1>
+<p style="margin: 0 0 20px 0; font-size: 15px; line-height: 1.5; color: {{t.label}}">Veja as dúvidas mais comuns ou fale com a gente.</p>
+<div style="display: flex; gap: 12px; margin-bottom: 24px">
+<button onClick="{{supportWa}}" style="flex: 1; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 14px; background: #15803D; cursor: pointer; font-size: 15px; font-weight: 600; color: #FFFFFF">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.5z"></path></svg>
+WhatsApp
+</button>
+<button onClick="{{supportMail}}" style="flex: 1; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid {{t.brand}}; border-radius: 14px; background: none; cursor: pointer; font-size: 15px; font-weight: 600; color: {{t.link}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"></path></svg>
+E-mail
+</button>
+</div>
+<h2 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 600">Perguntas frequentes</h2>
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid {{t.border}}">
+<button onClick="{{f.onTap}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 15px; font-weight: 600; color: {{t.fg}}">
+{{f.q}}
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{f.chev}}"></path></svg>
+</button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 14px 0; font-size: 14px; line-height: 1.55; color: {{t.label}}">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ============ PERFIL ============ -->
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+<div data-key="profile" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 20px 16px 104px 16px">
+<button onClick="{{toHome}}" aria-label="Voltar para o início" style="width: 44px; height: 44px; margin-left: -8px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<div style="display: flex; align-items: center; gap: 16px; margin: 8px 0 24px 0">
+<div aria-hidden="true" style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 32px; background: {{t.avatar}}; color: {{t.avatarFg}}; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">{{initial}}</div>
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">{{displayName}}</h1>
+<div style="font-size: 14px; color: {{t.label}}; overflow-wrap: anywhere">{{profileEmail}}</div>
+</div>
+</div>
+
+<button onClick="{{openFavs}}" style="width: 100%; min-height: 56px; box-sizing: border-box; padding: 0; border: none; border-bottom: 1px solid {{t.border}}; background: none; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 16px; font-weight: 500; color: {{t.fg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"></path></svg>
+<span style="flex: 1">Meus favoritos ({{favCount}})</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+
+<div style="min-height: 56px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid {{t.border}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z M10 21h4"></path></svg>
+<span style="flex: 1; font-size: 16px; font-weight: 500">Notificações</span>
+<button role="switch" aria-checked="{{notif}}" aria-label="Notificações" onClick="{{toggleNotif}}" style="width: 52px; height: 32px; padding: 0; border: none; border-radius: 16px; cursor: pointer; position: relative; background: {{notifBg}}">
+<span style="position: absolute; top: 3px; left: {{notifLeft}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span>
+</button>
+</div>
+
+<div style="min-height: 56px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid {{t.border}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg>
+<span style="flex: 1; font-size: 16px; font-weight: 500">Tema escuro</span>
+<button role="switch" aria-checked="{{dark}}" aria-label="Tema escuro" onClick="{{toggleTheme}}" style="width: 52px; height: 32px; padding: 0; border: none; border-radius: 16px; cursor: pointer; position: relative; background: {{darkBg}}">
+<span style="position: absolute; top: 3px; left: {{darkLeft}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span>
+</button>
+</div>
+
+<button onClick="{{toPartner}}" style="width: 100%; min-height: 56px; box-sizing: border-box; padding: 0; border: none; border-bottom: 1px solid {{t.border}}; background: none; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 16px; font-weight: 500; color: {{t.fg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9 M3 9v11h18V9 M3 9h18 M9 20v-6h6v6"></path></svg>
+<span style="flex: 1">Cadastrar meu negócio</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+
+<button onClick="{{toSupport}}" style="width: 100%; min-height: 56px; box-sizing: border-box; padding: 0; border: none; border-bottom: 1px solid {{t.border}}; background: none; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 16px; font-weight: 500; color: {{t.fg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1 M4 13h3v5H5a1 1 0 0 1-1-1z M20 13h-3v5h2a1 1 0 0 0 1-1z"></path></svg>
+<span style="flex: 1">Ajuda e suporte</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+
+<button onClick="{{about}}" style="width: 100%; min-height: 56px; box-sizing: border-box; padding: 0; border: none; border-bottom: 1px solid {{t.border}}; background: none; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 16px; font-weight: 500; color: {{t.fg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0 M12 11v5 M12 8h.01"></path></svg>
+<span style="flex: 1">Sobre o app</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+
+<button onClick="{{logout}}" style="width: 100%; min-height: 56px; box-sizing: border-box; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 16px; font-weight: 600; color: {{t.danger}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.danger}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5 M15 8l4 4-4 4 M19 12H9"></path></svg>
+Sair
+</button>
+</div>
+</sc-if>
+
+<!-- ============ FAVORITOS ============ -->
+<sc-if value="{{isFavs}}" hint-placeholder-val="{{ false }}">
+<div data-key="favs" style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; padding: 20px 16px 104px 16px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px">
+<button onClick="{{openProfile}}" aria-label="Voltar para o perfil" style="width: 44px; height: 44px; flex-shrink: 0; margin-left: -8px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{t.link}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">Meus favoritos</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{favCards}}" as="p" hint-placeholder-count="2">
+<button onClick="{{p.open}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px; box-sizing: border-box; border: 1px solid {{t.border}}; border-radius: 18px; background: {{t.card}}; box-shadow: {{t.shadow}}; text-align: left; cursor: pointer; color: {{t.fg}}">
+<div aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: {{p.tint}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">{{p.initial}}</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.25">{{p.name}}</span>
+<span style="font-size: 13px; line-height: 1.35; color: {{t.label}}">{{p.tags}}</span>
+<span style="align-self: flex-start; margin-top: 2px; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; background: {{p.badgeBg}}; color: {{p.badgeFg}}">{{p.status}}</span>
+</div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{favsEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 48px 16px; text-align: center; font-size: 15px; line-height: 1.55; color: {{t.label}}">Você ainda não favoritou nada. Toque no coração em um cadastro para guardar aqui.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ BARRA INFERIOR ============ -->
+<sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Navegação principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; background: {{t.bg}}; border-top: 1px solid {{t.border}}">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
+<button onClick="{{tab.onTap}}" style="height: 64px; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{tab.color}}">
+<div aria-hidden="true" style="width: 56px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: {{tab.bg}}">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{tab.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg>
+</div>
+<span style="font-size: 12px; font-weight: {{tab.weight}}">{{tab.name}}</span>
+</button>
+</sc-for>
+</nav>
+</sc-if>
+
+<!-- ============ AVISO ============ -->
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 88px; box-sizing: border-box; padding: 12px 16px; border-radius: 14px; background: #1F2937; color: #FFFFFF; font-size: 14px; line-height: 1.4; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3)">{{toast}}</div>
+</sc-if>
+
+</div>
+</template>
+
+<script>
+/* Mini-motor de templates: lê o <template id="tpl"> e mantém a tela em #app. */
+(function () {
+  var pending = false;
+  var comp = null;
+
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(p) {
+      if (typeof p === 'function') p = p(this.state);
+      Object.assign(this.state, p);
+      schedule();
+    }
+    forceUpdate() { schedule(); }
+  }
+  window.DCLogic = DCLogic;
+
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  var HAS_HOLE = /\{\{/;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    var v = scope;
+    var parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (v == null) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+
+  function text(str, scope) {
+    return str.replace(HOLE, function (m, p) {
+      var v = lookup(p, scope);
+      return v == null || v === false ? '' : String(v);
+    });
+  }
+
+  function buildChildren(parent, scope, out) {
+    var kids = parent.childNodes;
+    for (var i = 0; i < kids.length; i++) build(kids[i], scope, out);
+  }
+
+  function build(n, scope, out) {
+    if (n.nodeType === 3) { out.push(document.createTextNode(text(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    var tag = n.localName;
+
+    if (tag === 'sc-if') {
+      var cond = n.getAttribute('value') || '';
+      var m = WHOLE.exec(cond);
+      var val = m ? lookup(m[1], scope) : cond;
+      if (val) buildChildren(n, scope, out);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var lm = WHOLE.exec(n.getAttribute('list') || '');
+      var list = (lm && lookup(lm[1], scope)) || [];
+      var as = n.getAttribute('as');
+      for (var i = 0; i < list.length; i++) {
+        var s = Object.create(scope);
+        s[as] = list[i];
+        s.$index = i;
+        buildChildren(n, s, out);
+      }
+      return;
+    }
+    if (n.hasAttribute('data-for')) {
+      var arr = lookup(n.getAttribute('data-for'), scope) || [];
+      var nm = n.getAttribute('data-as');
+      for (var j = 0; j < arr.length; j++) {
+        var s2 = Object.create(scope);
+        s2[nm] = arr[j];
+        out.push(buildEl(n, s2));
+      }
+      return;
+    }
+    out.push(buildEl(n, scope));
+  }
+
+  function buildEl(n, scope) {
+    var tag = n.localName;
+    var el = n.cloneNode(false);
+    var handlers = {};
+    var attrs = Array.prototype.slice.call(n.attributes);
+    for (var i = 0; i < attrs.length; i++) {
+      var name = attrs[i].name, raw = attrs[i].value;
+      if (name.indexOf('hint-') === 0 || name === 'data-for' || name === 'data-as') { el.removeAttribute(name); continue; }
+      var w = WHOLE.exec(raw);
+      if (name.indexOf('on') === 0 && w) {
+        el.removeAttribute(name);
+        var fn = lookup(w[1], scope);
+        if (typeof fn === 'function') handlers[name.slice(2)] = fn;
+        continue;
+      }
+      if (!HAS_HOLE.test(raw)) continue;
+      var v = w ? lookup(w[1], scope) : text(raw, scope);
+      if (name === 'value' && (tag === 'input' || tag === 'textarea' || tag === 'select')) {
+        el.removeAttribute('value');
+        el._v = v == null ? '' : String(v);
+        continue;
+      }
+      if (v == null) el.removeAttribute(name); else el.setAttribute(name, String(v));
+    }
+    var kids = [];
+    buildChildren(n, scope, kids);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    el._h = handlers;
+    for (var ev in handlers) el['on' + ev] = handlers[ev];
+    if ('_v' in el) el.value = el._v;
+    return el;
+  }
+
+  function sync(live, neu) {
+    var na = Array.prototype.slice.call(neu.attributes), i;
+    for (i = 0; i < na.length; i++) if (live.getAttribute(na[i].name) !== na[i].value) live.setAttribute(na[i].name, na[i].value);
+    var la = Array.prototype.slice.call(live.attributes);
+    for (i = 0; i < la.length; i++) if (!neu.hasAttribute(la[i].name)) live.removeAttribute(la[i].name);
+    var old = live._h || {}, nw = neu._h || {}, ev;
+    for (ev in old) if (!(ev in nw)) live['on' + ev] = null;
+    for (ev in nw) live['on' + ev] = nw[ev];
+    live._h = nw;
+    patchKids(live, Array.prototype.slice.call(neu.childNodes));
+    if ('_v' in neu && live.value !== neu._v) live.value = neu._v;
+  }
+
+  function patchKids(parent, nk) {
+    var lk = Array.prototype.slice.call(parent.childNodes), i;
+    for (i = 0; i < nk.length; i++) {
+      var nn = nk[i], ln = lk[i];
+      if (!ln) { parent.appendChild(nn); continue; }
+      var differ = ln.nodeType !== nn.nodeType ||
+        (nn.nodeType === 1 && (ln.localName !== nn.localName || ln.namespaceURI !== nn.namespaceURI ||
+          ln.getAttribute('data-key') !== nn.getAttribute('data-key')));
+      if (differ) { parent.replaceChild(nn, ln); continue; }
+      if (nn.nodeType === 3) { if (ln.nodeValue !== nn.nodeValue) ln.nodeValue = nn.nodeValue; continue; }
+      sync(ln, nn);
+    }
+    for (i = lk.length - 1; i >= nk.length; i--) parent.removeChild(lk[i]);
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    Promise.resolve().then(render);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    var kids = [];
+    buildChildren(document.getElementById('tpl').content, vals, kids);
+    patchKids(document.getElementById('app'), kids);
+    document.body.setAttribute('data-theme', vals.dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', vals.t.bg);
+    try {
+      localStorage.setItem('bv-state', JSON.stringify({ dark: comp.state.dark, favs: comp.state.favs }));
+    } catch (e) {}
+  }
+
+  window.__bootApp = function (Component) {
+    var prefersDark = false;
+    try { prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+    comp = new Component({ dark: prefersDark });
+    window.__app = comp;
+
+    try {
+      var sv = JSON.parse(localStorage.getItem('bv-state') || 'null');
+      if (sv) {
+        if (typeof sv.dark === 'boolean') comp.state.dark = sv.dark;
+        if (Array.isArray(sv.favs)) {
+          comp.state.favs = sv.favs.filter(function (k) { try { comp.bizOf(k); return true; } catch (e) { return false; } });
+        }
+      }
+    } catch (e) {}
+
+    // Botão "voltar" do navegador/celular acompanha a navegação do app
+    var KEYS = ['screen', 'prev', 'detailFrom', 'catId', 'bizKey', 'filter'];
+    function snap() { var o = {}; KEYS.forEach(function (k) { o[k] = comp.state[k]; }); return o; }
+    var origGo = comp.go.bind(comp);
+    var stack = [snap()], idx = 0;
+    function entry(i) { return Object.assign({ _i: i }, stack[i]); }
+    comp.go = function (screen, patch) {
+      origGo(screen, patch);
+      var sn = snap();
+      try {
+        if (screen === 'login') {
+          stack[idx] = sn;
+          history.replaceState(entry(idx), '');
+        } else if (idx > 0 && stack[idx - 1].screen === screen) {
+          // botão "voltar" do próprio app: desfaz uma entrada do histórico
+          history.back();
+        } else {
+          stack.length = idx + 1;
+          stack.push(sn);
+          idx++;
+          history.pushState(entry(idx), '');
+        }
+      } catch (e) {}
+    };
+    try { history.replaceState(entry(0), ''); } catch (e) {}
+    window.addEventListener('popstate', function (e) {
+      var st = e.state;
+      if (!st || typeof st._i !== 'number' || !stack[st._i]) return;
+      idx = st._i;
+      comp.setState(Object.assign({ query: '', err: '', pErr: '', toast: '' }, stack[idx]));
+    });
+
+    render();
+  };
+})();
+
+
+function mix(a, pct, b) {
+  function p(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+  var A = p(a), B = p(b), k = pct / 100;
+  return '#' + A.map(function (x, i) {
+    return Math.round(x * k + B[i] * (1 - k)).toString(16).padStart(2, '0');
+  }).join('');
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'login', prev: 'home', detailFrom: 'list', query: '', catId: 'pet', bizKey: '', filter: 'all',
+      dark: null, favs: [], toast: '', faq: -1, notif: true,
+      email: '', pass: '', showPass: false, err: '', userName: '',
+      sName: '', sEmail: '', sPass: '',
+      pName: '', pCat: '', pPhone: '', pAddr: '', pDesc: '', pErr: '', pSent: false, pNameShown: ''
+    };
+  }
+
+  go(screen, patch) {
+    this.setState(Object.assign({ screen: screen, query: '', err: '', pErr: '', toast: '' }, patch || {}));
+  }
+
+  say(msg) {
+    this.setState({ toast: msg });
+    if (this._tt) clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+
+  data() {
+    if (this._data) return this._data;
+    const P = {
+      mercado: 'M3 4h2l2.4 11h10.2l2-8H6.2 M9 20a1 1 0 1 0 .01 0 M17 20a1 1 0 1 0 .01 0',
+      padaria: 'M4 15c0-3.5 3-7 8-7s8 3.5 8 7c0 1.2-.8 2-2 2H6c-1.2 0-2-.8-2-2z M9 12l1 2 M13 11.5l1 2',
+      restaurante: 'M6 3v7 M4 3v5a2 2 0 0 0 4 0V3 M6 10v11 M17 21V3c-2.2 1-3.5 4-3.5 8H17',
+      bar: 'M5 4h14l-7 8z M12 12v8 M8 20h8',
+      roupa: 'M8 3L3 6l2 4 3-1v11h8V9l3 1 2-4-5-3c0 2-1.5 3-4 3S8 5 8 3z',
+      pet: 'M5 11a1.8 1.8 0 1 0 .01 0 M9.5 6.5a1.8 1.8 0 1 0 .01 0 M14.5 6.5a1.8 1.8 0 1 0 .01 0 M19 11a1.8 1.8 0 1 0 .01 0 M12 12c-3 0-5.5 3-5.5 5.5 0 2 1.5 2.5 3 2s2-.5 5 0 3 0 3-2c0-2.5-2.5-5.5-5.5-5.5z',
+      farmacia: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+      clinica: 'M6 3v6a4 4 0 0 0 8 0V3 M10 13v2a5 5 0 0 0 10 0v-2 M20 9.5a1.8 1.8 0 1 0 .01 0',
+      dentista: 'M7 3C4.8 3 3 4.800 3 7.500c0 4 2 5 2 9 0 2.200 1 4.500 2 4.500s2-3 2-5c0-1 1-2 2-2s2 1 2 2c0 2 1 5 2 5s2-2.300 2-4.500c0-4 2-5 2-9C21 4.800 19.200 3 17 3c-2 0-3 1-5 1S9 3 7 3z',
+      psicologo: 'M12 3a7 7 0 0 0-5 12v6h6v-3h2a2 2 0 0 0 2-2v-3l2-1-2-2.500A7 7 0 0 0 12 3z M12 8v4',
+      outro: 'M12 7a5 5 0 1 0 .01 0 M12 11.500a.5.5 0 1 0 .01 0 M17 12h4',
+      pintor: 'M15 3l6 6-10 10H5v-6z M13 5l6 6',
+      pedreiro: 'M3 9h18v10H3z M8 9V6h8v3 M3 14h18 M12 14v5',
+      eletricista: 'M13 2L4 14h7l-1 8 9-12h-7z',
+      marceneiro: 'M4 20l9-9 M12 6l4-3 5 5-3 4-3-2-3-4z',
+      taxi: 'M5 16l1.500-6h11L19 16 M3 16h18v4h-3v-2H6v2H3z M7 13h.01 M17 13h.01',
+      oficina: 'M15 3a5 5 0 0 0-4 7L3 18l3 3 8-8a5 5 0 0 0 7-4l-3 3-3-1-1-3z',
+      pneu: 'M12 3a9 9 0 1 0 .01 0 M12 8a4 4 0 1 0 .01 0',
+      posto: 'M5 21V4h9v17 M3 21h13 M14 9h2l3 3v6a1.500 1.500 0 0 1-3 0v-3 M7 8h5',
+      pin: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z M12 10a2 2 0 1 0 .01 0',
+      rota: 'M6 3a2 2 0 1 0 .01 0 M18 19a2 2 0 1 0 .01 0 M6 7v4a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3',
+      hotel: 'M3 5v15 M3 15h18v5 M21 15v-3a3 3 0 0 0-3-3h-7v6 M7 11a1.500 1.500 0 1 0 .01 0',
+      governo: 'M3 9l9-5 9 5 M5 9v10 M19 9v10 M9 9v10 M15 9v10 M3 21h18',
+      igreja: 'M12 2v4 M10 4h4 M12 6l6 5v10H6V11z M10 21v-5h4v5',
+      cemiterio: 'M6 21V9a6 6 0 0 1 12 0v12z M12 8v6 M9.500 10.500h5',
+      vaga: 'M3 8h18v11H3z M9 8V5h6v3 M3 13h18',
+      casa: 'M3 11l9-8 9 8 M5 10v11h14V10 M10 21v-6h4v6',
+      presente: 'M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0',
+      lupa: 'M11 4a7 7 0 1 0 .01 0 M20 20l-4-4',
+      sirene: 'M12 3v2 M5 7l1.500 1.500 M19 7l-1.500 1.500 M7 20v-6a5 5 0 0 1 10 0v6z M5 20h14',
+      clock: 'M12 4a8 8 0 1 0 .01 0 M12 8v4l3 2',
+      phone: 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+      wa: 'M4 20l1.500-4.500A8 8 0 1 1 8.500 18.500z',
+      user: 'M12 4a4 4 0 1 0 .01 0 M4 21a8 8 0 0 1 16 0'
+    };
+    const CATS = {
+      mercados: { name: 'Mercados', ic: 'mercado', kind: 'biz', items: [['Supermercado Central', 'Hortifrúti · Padaria · Açougue'], ['Mercadinho do Bairro', 'Mercearia · Bebidas'], ['Atacado Preço Bom', 'Atacado · Varejo']] },
+      padarias: { name: 'Padarias', ic: 'padaria', kind: 'biz', items: [['Padaria Pão Quente', 'Pães · Bolos · Café da manhã'], ['Confeitaria Doce Vida', 'Bolos · Doces · Encomendas'], ['Padaria Trigo Dourado', 'Pães · Salgados']] },
+      restaurantes: { name: 'Restaurantes', ic: 'restaurante', kind: 'biz', items: [['Restaurante Sabor Caseiro', 'Almoço · Self-service'], ['Pizzaria Forno a Lenha', 'Pizzas · Delivery'], ['Churrascaria Brasa Viva', 'Rodízio · Carnes']] },
+      bares: { name: 'Bares', ic: 'bar', kind: 'biz', items: [['Bar da Esquina', 'Cerveja gelada · Petiscos'], ['Boteco da Praça', 'Petiscos · Música ao vivo'], ['Espaço Chopp', 'Chopp · Happy hour']] },
+      roupas: { name: 'Roupas e Calçados', ic: 'roupa', kind: 'biz', items: [['Moda Center', 'Feminina · Masculina'], ['Calçados Passo Certo', 'Calçados · Acessórios'], ['Boutique Estilo', 'Moda feminina']] },
+      pet: { name: 'Pet Shops', ic: 'pet', kind: 'biz', items: [['Amigo Fiel Pet Shop', 'Banho e tosa · Rações · Veterinário'], ['Mundo Pet', 'Rações · Acessórios · Aquarismo'], ['Patinhas & Cia', 'Banho e tosa · Hotelzinho'], ['Casa do Bicho', 'Rações a granel · Entrega'], ['Bicho Chic', 'Banho e tosa · Estética pet']] },
+      farmacias: { name: 'Farmácias', ic: 'farmacia', kind: 'biz', items: [['Farmácia Popular Centro', 'Medicamentos · Perfumaria'], ['Drogaria Saúde Já', 'Entrega · Plantão'], ['Farmácia do Povo', 'Genéricos · Manipulação']] },
+      clinicas: { name: 'Clínicas Médicas', ic: 'clinica', kind: 'biz', items: [['Clínica Vida', 'Clínico geral · Pediatria'], ['Centro Médico Central', 'Cardiologia · Ortopedia'], ['Clínica Bem Estar', 'Exames · Ginecologia']] },
+      dentistas: { name: 'Dentistas', ic: 'dentista', kind: 'biz', items: [['Odonto Sorriso', 'Clínica geral · Ortodontia'], ['Dr. Marcos Odontologia', 'Implantes · Estética'], ['Clínica Dental Plus', 'Limpeza · Clareamento']] },
+      psicologos: { name: 'Psicólogos / Terapeutas', ic: 'psicologo', kind: 'biz', items: [['Espaço Mente Saudável', 'Psicologia · Terapia de casal'], ['Psicóloga Ana Lima', 'Adultos · Online'], ['Núcleo de Terapias', 'Psicologia · Psicopedagogia']] },
+      outrosaude: { name: 'Outros serviços', ic: 'outro', kind: 'biz', items: [['Fisioterapia Movimento', 'Fisioterapia · Pilates'], ['Laboratório Análises', 'Exames · Coleta domiciliar'], ['Nutrição & Vida', 'Nutricionista · Consultas']] },
+      pintores: { name: 'Pintores', ic: 'pintor', kind: 'biz', items: [['Pinturas João', 'Residencial · Textura'], ['Pinturas Cor Viva', 'Comercial · Fachadas'], ['Acabamento Fino', 'Grafiato · Massa corrida']] },
+      pedreiros: { name: 'Pedreiros', ic: 'pedreiro', kind: 'biz', items: [['Reformas Alicerce', 'Reformas · Construção'], ['Pedreiro Carlos', 'Alvenaria · Reboco'], ['Construtora Firme', 'Obras · Orçamento grátis']] },
+      eletricistas: { name: 'Eletricistas', ic: 'eletricista', kind: 'biz', items: [['Eletricista Rápido', 'Instalações · Reparos'], ['Luz & Força Serviços', 'Quadros · Iluminação'], ['Eletrotec', 'Residencial · Predial']] },
+      marceneiros: { name: 'Marceneiros', ic: 'marceneiro', kind: 'biz', items: [['Marcenaria Madeira Nobre', 'Móveis planejados'], ['Marcenaria do Beto', 'Consertos · Sob medida'], ['Móveis & Detalhes', 'Armários · Cozinhas']] },
+      taxi: { name: 'Pontos de Táxi', ic: 'taxi', kind: 'biz', items: [['Ponto de Táxi Central', 'Corridas · 24 horas'], ['Táxi Praça da Matriz', 'Corridas · Centro'], ['Táxi Rodoviária', 'Viagens · Corridas']] },
+      oficinas: { name: 'Oficinas Mecânicas', ic: 'oficina', kind: 'biz', items: [['Auto Center Confiança', 'Mecânica geral · Revisão'], ['Oficina do Marcos', 'Freios · Suspensão'], ['Mecânica Rápida', 'Injeção eletrônica · Alinhamento']] },
+      borracharias: { name: 'Borracharias', ic: 'pneu', kind: 'biz', items: [['Borracharia 24h', 'Pneus · Balanceamento'], ['Pneu Forte', 'Venda · Troca'], ['Borracharia do Centro', 'Remendos · Calibragem']] },
+      postos: { name: 'Postos de Combustível', ic: 'posto', kind: 'biz', items: [['Posto Central', 'Gasolina · Etanol · Diesel'], ['Posto da Rodovia', 'Conveniência · Troca de óleo'], ['Auto Posto Bom Preço', 'Lavagem · Conveniência']] },
+      poi: { name: 'Pontos de Interesse', ic: 'pin', kind: 'biz', items: [['Praça Central', 'Lazer · Passeio'], ['Mirante da Cidade', 'Vista · Fotos'], ['Museu Municipal', 'História · Cultura']] },
+      rotas: { name: 'Escalas e Rotas', ic: 'rota', kind: 'biz', items: [['Rodoviária Municipal', 'Saídas e chegadas'], ['Ônibus Urbano', 'Linhas e horários'], ['Vans e Lotações', 'Rotas e valores']] },
+      hoteis: { name: 'Hotéis', ic: 'hotel', kind: 'biz', items: [['Hotel Central', 'Café da manhã · Wi-Fi'], ['Pousada Recanto', 'Piscina · Estacionamento'], ['Hotel Praça', 'Diárias · Ar-condicionado']] },
+      governo: { name: 'Órgãos do Governo', ic: 'governo', kind: 'biz', items: [['Prefeitura Municipal', 'Atendimento ao cidadão'], ['Câmara de Vereadores', 'Sessões · Ouvidoria'], ['Secretaria de Saúde', 'Postos e vacinação']] },
+      igrejas: { name: 'Igrejas e Catedrais', ic: 'igreja', kind: 'biz', items: [['Catedral Matriz', 'Missas · Casamentos'], ['Igreja Batista Central', 'Cultos · Escola bíblica'], ['Paróquia São José', 'Missas · Catequese']] },
+      cemiterios: { name: 'Cemitérios', ic: 'cemiterio', kind: 'biz', items: [['Cemitério Municipal', 'Sepultamentos · Informações'], ['Cemitério Parque', 'Serviços funerários'], ['Funerária Paz', 'Atendimento 24 horas']] },
+      vagas: { name: 'Vagas de Emprego', ic: 'vaga', kind: 'ad', items: [['Vendedor(a) – Loja de Roupas', 'Salário a combinar · Centro'], ['Auxiliar de Cozinha', 'Meio período · Restaurante'], ['Atendente de Farmácia', 'Experiência desejável']] },
+      imoveis: { name: 'Imóveis', ic: 'casa', kind: 'ad', items: [['Casa 3 quartos', 'Venda · R$ [valor] · Centro'], ['Apartamento 2 quartos', 'Aluguel · R$ [valor]'], ['Terreno 360 m²', 'Venda · R$ [valor]']] },
+      veiculos: { name: 'Veículos à Venda', ic: 'taxi', kind: 'ad', items: [['Moto 150cc 2019', 'R$ [valor] · Documento em dia'], ['Carro popular 2014', 'R$ [valor] · Único dono'], ['Bicicleta aro 29', 'R$ [valor] · Seminova']] },
+      doacoes: { name: 'Doações', ic: 'presente', kind: 'ad', items: [['Sofá em bom estado', 'Retirar no local'], ['Roupas infantis', 'Lote com 20 peças'], ['Filhotes para adoção', 'Vacinados · Castrados na entrega']] },
+      achados: { name: 'Achados e Perdidos', ic: 'lupa', kind: 'ad', items: [['Carteira encontrada', 'Perto da Praça Central'], ['Chaves perdidas', 'Região do Centro'], ['Cachorro perdido', 'Atende por [nome]']] },
+      emerg: { name: 'Emergências', ic: 'sirene', kind: 'biz', items: [['Polícia Militar', 'Emergência policial', '190'], ['Corpo de Bombeiros', 'Incêndios · Resgates', '193'], ['SAMU', 'Urgência médica', '192'], ['Defesa Civil', 'Desastres · Riscos', '199']] }
+    };
+    const SEC = [
+      { title: 'Alimentação & Compras', cats: ['mercados', 'padarias', 'restaurantes', 'bares', 'roupas', 'pet'] },
+      { title: 'Saúde & Bem-estar', cats: ['farmacias', 'clinicas', 'dentistas', 'psicologos', 'outrosaude'] },
+      { title: 'Serviços & Profissionais', cats: ['pintores', 'pedreiros', 'eletricistas', 'marceneiros', 'taxi'] },
+      { title: 'Veículos & Transporte', cats: ['oficinas', 'borracharias', 'postos', 'poi', 'rotas'] },
+      { title: 'Hospedagem & Turismo', cats: ['hoteis', 'governo', 'igrejas', 'cemiterios'] },
+      { title: 'Classificados', cats: ['vagas', 'imoveis', 'veiculos', 'doacoes', 'achados'] }
+    ];
+    this._data = { P: P, CATS: CATS, SEC: SEC };
+    return this._data;
+  }
+
+  bizOf(key) {
+    const D = this.data();
+    const parts = key.split(':');
+    const cid = parts[0];
+    const i = parseInt(parts[1], 10);
+    const c = D.CATS[cid];
+    const it = c.items[i];
+    const seed = cid.length + i;
+    const phone = it[2] || '';
+    const isAd = c.kind === 'ad';
+    const open = phone ? true : (isAd ? true : (seed % 3 !== 2));
+    let status;
+    if (phone) status = 'Atendimento 24 horas';
+    else if (isAd) status = 'Publicado há ' + (i + 1) + (i === 0 ? ' dia' : ' dias');
+    else if (open) status = 'Aberto até ' + [18, 19, 17, 20][i % 4] + 'h';
+    else status = 'Fechado · abre às ' + [8, 9][i % 2] + 'h';
+    const digits = String(1000 + i * 11 + cid.length);
+    const tel = phone || '(24) 3000-' + digits;
+    const wa = '(24) 99000-' + digits;
+    let rows;
+    if (phone) {
+      rows = [{ label: 'Telefone', value: phone, d: D.P.phone }, { label: 'Atendimento', value: '24 horas', d: D.P.clock }];
+    } else if (isAd) {
+      rows = [
+        { label: 'Anunciante', value: '[Nome do anunciante]', d: D.P.user },
+        { label: 'Telefone', value: tel, d: D.P.phone },
+        { label: 'WhatsApp', value: wa, d: D.P.wa },
+        { label: 'Local', value: 'Centro', d: D.P.pin }
+      ];
+    } else {
+      rows = [
+        { label: 'Endereço', value: 'Rua [nome da rua], ' + (100 + i * 40 + cid.length) + ' – Centro', d: D.P.pin },
+        { label: 'Telefone', value: tel, d: D.P.phone },
+        { label: 'WhatsApp', value: wa, d: D.P.wa },
+        { label: 'Horário', value: 'Seg a Sex 8h–18h · Sáb 8h–13h', d: D.P.clock }
+      ];
+    }
+    return {
+      key: key, cid: cid, name: it[0], tags: it[1], kind: c.kind, catName: c.name,
+      open: open, status: status, phone: phone, tel: tel, wa: wa, rows: rows, isAd: isAd,
+      badgeBg: isAd ? '#DCE6F2' : (open ? '#DCFCE7' : '#FEE2E2'),
+      badgeFg: isAd ? '#1F3550' : (open ? '#166534' : '#7F1D1D')
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const D = this.data();
+    const accent = this.props.accent ?? '#0E7C86';
+    const dark = s.dark !== null ? s.dark : (this.props.dark ?? false);
+
+    const lightBrand = mix(accent, 55, '#FFFFFF');
+    const t = dark
+      ? { bg: '#0D1117', card: '#151B23', fg: '#E6EDF3', label: '#B4C0CC', muted: '#8B98A5', icon: lightBrand, search: '#1A212B', border: '#272F3A', brand: lightBrand, onBrand: '#0B1115', link: lightBrand, active: lightBrand, avatar: mix(accent, 35, '#0D1117'), avatarFg: '#E6EDF3', tint: mix(accent, 28, '#0D1117'), shadow: 'none', danger: '#FF9B93' }
+      : { bg: '#F7F8FA', card: '#FFFFFF', fg: '#14212B', label: '#4A5A68', muted: '#5F6F7D', icon: accent, search: '#EBEEF2', border: '#E3E7EC', brand: accent, onBrand: '#FFFFFF', link: accent, active: accent, avatar: mix(accent, 16, '#FFFFFF'), avatarFg: mix(accent, 60, '#000000'), tint: mix(accent, 11, '#FFFFFF'), shadow: '0 1px 3px rgba(16, 24, 40, 0.07)', danger: '#B42318' };
+
+    const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const nq = norm((s.query || '').trim());
+    const sc = s.screen;
+    const favs = s.favs;
+
+    const SC = ['#C2410C', '#BE123C', '#A16207', '#1D4ED8', '#7E22CE', accent];
+    const toneOf = (c) => dark
+      ? { ink: mix(c, 50, '#FFFFFF'), tint: mix(c, 26, '#0D1117'), solid: mix(c, 60, '#0D1117') }
+      : { ink: c, tint: mix(c, 12, '#FFFFFF'), solid: c };
+    const secIdx = (cid) => D.SEC.findIndex((x) => x.cats.indexOf(cid) >= 0);
+    const catTone = (cid) => toneOf(secIdx(cid) >= 0 ? SC[secIdx(cid)] : '#B42318');
+
+    const openCat = (id, from, filter) => () => this.go('list', { catId: id, prev: from, filter: filter || 'all' });
+
+    const homeSections = D.SEC
+      .map((sec) => ({
+        title: sec.title,
+        ink: catTone(sec.cats[0]).ink,
+        items: sec.cats
+          .filter((id) => nq === '' || norm(D.CATS[id].name).includes(nq) || norm(sec.title).includes(nq))
+          .map((id) => ({ name: D.CATS[id].name, d: D.P[D.CATS[id].ic], onTap: openCat(id, 'home'), tint: catTone(id).tint, ink: catTone(id).ink }))
+      }))
+      .filter((x) => x.items.length > 0);
+
+    const unit = (cid, n) => (D.CATS[cid].kind === 'ad' ? (n === 1 ? ' anúncio' : ' anúncios') : (n === 1 ? ' cadastrado' : ' cadastrados'));
+    const catSections = D.SEC
+      .map((sec) => ({
+        title: sec.title,
+        rows: sec.cats
+          .filter((id) => nq === '' || norm(D.CATS[id].name).includes(nq) || norm(sec.title).includes(nq))
+          .map((id) => ({ name: D.CATS[id].name, d: D.P[D.CATS[id].ic], count: D.CATS[id].items.length + unit(id, D.CATS[id].items.length), onTap: openCat(id, 'cats'), tint: catTone(id).tint, ink: catTone(id).ink }))
+      }))
+      .filter((x) => x.rows.length > 0);
+
+    const quick = [
+      { name: 'Farmácia de plantão', onTap: openCat('farmacias', 'home', 'open') },
+      { name: 'Táxi agora', onTap: openCat('taxi', 'home') },
+      { name: 'Emergências', onTap: openCat('emerg', 'home') },
+      { name: 'Telefones úteis', onTap: openCat('governo', 'home') }
+    ].filter((x) => nq === '' || norm(x.name).includes(nq));
+
+    const card = (b, from) => ({
+      name: b.name, tags: b.tags, initial: b.name.charAt(0), status: b.status, badgeBg: b.badgeBg, badgeFg: b.badgeFg,
+      tint: catTone(b.cid).tint, ink: catTone(b.cid).ink,
+      open: () => this.go('detail', { bizKey: b.key, detailFrom: from })
+    });
+
+    // lista
+    const cat = D.CATS[s.catId] || D.CATS.pet;
+    const showChips = cat.kind === 'biz' && !cat.items[0][2];
+    const all = cat.items.map((x, i) => this.bizOf(s.catId + ':' + i));
+    const filtered = all.filter((b) => (s.filter === 'all' || !showChips || b.open) && (nq === '' || norm(b.name + ' ' + b.tags).includes(nq)));
+    const mkChip = (id, name) => {
+      const on = s.filter === id;
+      return { name: name, pressed: on, bg: on ? t.brand : t.search, fg: on ? t.onBrand : t.fg, onTap: () => this.setState({ filter: id }) };
+    };
+
+    // detalhe
+    let d = { tint: t.avatar, ink: t.avatarFg, name: '', cat: '', statusText: '', badgeBg: '#DCE6F2', badgeFg: '#1F3550', rows: [], about: '', chipsTitle: '', chips: [], showMap: false, hasWa: false, isFav: false, heartFill: 'none', favLabel: 'Favoritar', share: null, toggleFav: null, call: null, wa: null, route: null, report: null };
+    if (sc === 'detail' && s.bizKey) {
+      const b = this.bizOf(s.bizKey);
+      const isFav = favs.indexOf(b.key) >= 0;
+      d = {
+        tint: catTone(b.cid).tint, ink: catTone(b.cid).ink,
+        name: b.name, cat: b.catName, statusText: b.status, badgeBg: b.badgeBg, badgeFg: b.badgeFg, rows: b.rows,
+        about: b.isAd ? '[Descrição do anúncio escrita pelo anunciante.]' : (b.phone ? 'Serviço público de atendimento. Ligue gratuitamente a qualquer hora.' : '[Descrição escrita pelo próprio comerciante: serviços, diferenciais e formas de pagamento.]'),
+        chipsTitle: b.isAd ? 'Detalhes' : 'Serviços',
+        chips: b.tags.split(' · ').map((x) => ({ name: x })),
+        showMap: !b.isAd && !b.phone,
+        hasWa: !b.phone,
+        isFav: isFav, heartFill: isFav ? '#B42318' : 'none', favLabel: isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos',
+        share: () => this.say('Protótipo: aqui abriria o menu de compartilhar.'),
+        toggleFav: () => {
+          const next = isFav ? favs.filter((k) => k !== b.key) : favs.concat([b.key]);
+          this.setState({ favs: next });
+          this.say(isFav ? 'Removido dos favoritos.' : 'Adicionado aos favoritos.');
+        },
+        call: () => this.say('Protótipo: abriria o discador para ' + b.tel + '.'),
+        wa: () => this.say('Protótipo: abriria o WhatsApp com ' + b.wa + '.'),
+        route: () => this.say('Protótipo: abriria o mapa com a rota até o endereço.'),
+        report: () => this.say('Protótipo: abriria o formulário para informar um problema.')
+      };
+    }
+
+    // destaques
+    const banners = [
+      { title: 'Farmácia de plantão hoje', sub: 'Veja quem está aberto agora', d: D.P.farmacia, bg: toneOf('#15803D').solid, onTap: openCat('farmacias', 'home', 'open') },
+      { title: 'Emergências e telefones úteis', sub: 'Polícia, SAMU e bombeiros', d: D.P.sirene, bg: toneOf('#B91C1C').solid, onTap: openCat('emerg', 'home') },
+      { title: 'Anuncie no Boletim', sub: 'Cadastre seu negócio', d: 'M3 9l1.5-5h15L21 9 M3 9v11h18V9 M3 9h18 M9 20v-6h6v6', bg: toneOf(accent).solid, onTap: () => this.go('partner', { pSent: false }) }
+    ];
+
+    // favoritos
+    const favCards = favs.map((k) => card(this.bizOf(k), 'favs'));
+
+    // parceiro
+    const catOptions = [];
+    D.SEC.forEach((sec) => sec.cats.forEach((id) => catOptions.push({ id: id, name: D.CATS[id].name })));
+    const benefits = [{ text: 'Seja encontrado na sua categoria' }, { text: 'Mostre telefone, WhatsApp e endereço' }, { text: 'Atualize suas informações quando quiser' }];
+
+    // suporte
+    const faqData = [
+      ['Como cadastro meu negócio?', 'Abra a aba "Seja Parceiro", preencha os dados e envie. Depois da análise, o cadastro aparece na categoria escolhida.'],
+      ['O cadastro tem custo?', '[Defina aqui o modelo do app: gratuito, plano mensal ou destaque pago.]'],
+      ['Como altero os dados do meu negócio?', 'Fale com o suporte pelo WhatsApp ou e-mail informando o que precisa mudar.'],
+      ['Como denuncio um anúncio?', 'Abra o anúncio e toque em "Informar um problema neste cadastro".'],
+      ['Como excluo minha conta?', 'Envie uma mensagem ao suporte pedindo a exclusão. [Ajuste conforme a política do app.]']
+    ];
+    const faq = faqData.map((f, i) => ({
+      q: f[0], a: f[1], open: s.faq === i,
+      chev: s.faq === i ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      onTap: () => this.setState({ faq: s.faq === i ? -1 : i })
+    }));
+
+    // barra inferior
+    const activeTab = sc === 'home' ? 0 : sc === 'cats' ? 1 : sc === 'list' ? (s.prev === 'home' ? 0 : 1) : sc === 'partner' ? 2 : sc === 'support' ? 3 : -1;
+    const tabDefs = [
+      { name: 'Início', d: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', go: () => this.go('home') },
+      { name: 'Categorias', d: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z', go: () => this.go('cats') },
+      { name: 'Seja Parceiro', d: 'M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z', go: () => this.go('partner', { pSent: false }) },
+      { name: 'Suporte', d: 'M4 13v-1a8 8 0 0 1 16 0v1 M4 13h3v5H5a1 1 0 0 1-1-1z M20 13h-3v5h2a1 1 0 0 0 1-1z', go: () => this.go('support') }
+    ];
+    const tabs = tabDefs.map((tb, idx) => ({
+      name: tb.name, d: tb.d, onTap: tb.go,
+      bg: activeTab === idx ? t.tint : 'transparent',
+      color: activeTab === idx ? t.active : t.muted,
+      weight: activeTab === idx ? 700 : 500
+    }));
+
+    const displayName = s.userName || 'Visitante';
+    const profileEmail = s.email || s.sEmail || 'Você está navegando como visitante';
+    const capital = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+
+    return {
+      t: t, dark: dark, accent: accent,
+      isLogin: sc === 'login', isSignup: sc === 'signup', isHome: sc === 'home', isCats: sc === 'cats', isList: sc === 'list',
+      isDetail: sc === 'detail', isPartner: sc === 'partner', isSupport: sc === 'support', isProfile: sc === 'profile', isFavs: sc === 'favs',
+      showNav: ['home', 'cats', 'list', 'partner', 'support', 'profile', 'favs'].indexOf(sc) >= 0,
+      toast: s.toast,
+      // login / cadastro
+      email: s.email, pass: s.pass, err: s.err,
+      passType: s.showPass ? 'text' : 'password',
+      passToggleText: s.showPass ? 'Ocultar' : 'Mostrar',
+      sName: s.sName, sEmail: s.sEmail, sPass: s.sPass,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onPass: (e) => this.setState({ pass: e.target.value }),
+      onSName: (e) => this.setState({ sName: e.target.value }),
+      onSEmail: (e) => this.setState({ sEmail: e.target.value }),
+      onSPass: (e) => this.setState({ sPass: e.target.value }),
+      togglePass: () => this.setState({ showPass: !s.showPass }),
+      doLogin: () => {
+        const em = (s.email || '').trim();
+        const at = em.indexOf('@');
+        if (at < 1 || em.indexOf('.', at) < 0) { this.setState({ err: 'Digite um e-mail válido.' }); return; }
+        if (!s.pass) { this.setState({ err: 'Digite sua senha.' }); return; }
+        this.go('home', { userName: capital(em.split('@')[0]), pass: '' });
+      },
+      forgot: () => this.say('Protótipo: enviaríamos um link de recuperação para o seu e-mail.'),
+      guest: () => this.go('home', { userName: '', email: '' }),
+      toSignup: () => this.go('signup'),
+      toLogin: () => this.go('login'),
+      doSignup: () => {
+        const em = (s.sEmail || '').trim();
+        const at = em.indexOf('@');
+        if (!(s.sName || '').trim()) { this.setState({ err: 'Digite seu nome.' }); return; }
+        if (at < 1 || em.indexOf('.', at) < 0) { this.setState({ err: 'Digite um e-mail válido.' }); return; }
+        if ((s.sPass || '').length < 6) { this.setState({ err: 'A senha precisa ter pelo menos 6 caracteres.' }); return; }
+        this.go('home', { userName: capital(s.sName.trim().split(' ')[0]), email: em, sPass: '' });
+      },
+      // início
+      displayName: displayName,
+      initial: displayName.charAt(0).toUpperCase(),
+      homeSections: homeSections,
+      banners: banners, showBanners: nq === '',
+      homeEmpty: homeSections.length === 0 && quick.length === 0,
+      quick: quick, showQuick: quick.length > 0,
+      query: s.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      toggleTheme: () => this.setState({ dark: !dark }),
+      themeIcon: dark
+        ? 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z'
+        : 'M12 8a4 4 0 1 0 .01 0 M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4',
+      openProfile: () => this.go('profile'),
+      // categorias
+      catSections: catSections, catsEmpty: catSections.length === 0,
+      // lista
+      listTitle: cat.name,
+      listCount: filtered.length + unit(s.catId, filtered.length),
+      showChips: showChips,
+      chips: [mkChip('all', 'Todos'), mkChip('open', 'Aberto agora')],
+      listCards: filtered.map((b) => card(b, 'list')),
+      listEmpty: filtered.length === 0,
+      backFromList: () => this.go(s.prev || 'home'),
+      // detalhe
+      d: d,
+      backFromDetail: () => this.go(s.detailFrom === 'favs' ? 'favs' : 'list'),
+      // favoritos / perfil
+      favCards: favCards, favsEmpty: favCards.length === 0, favCount: favs.length,
+      openFavs: () => this.go('favs'),
+      profileEmail: profileEmail,
+      notif: s.notif, notifBg: s.notif ? '#15803D' : '#8696AA', notifLeft: s.notif ? '23px' : '3px',
+      darkBg: dark ? '#15803D' : '#8696AA', darkLeft: dark ? '23px' : '3px',
+      toggleNotif: () => this.setState({ notif: !s.notif }),
+      toHome: () => this.go('home'),
+      toPartner: () => this.go('partner', { pSent: false }),
+      toSupport: () => this.go('support'),
+      about: () => this.say('Protótipo: Boletim Valenciano, versão de teste.'),
+      logout: () => this.go('login', { email: '', pass: '', userName: '', favs: [] }),
+      // parceiro
+      pSent: s.pSent, pForm: !s.pSent, pNameShown: s.pNameShown,
+      pName: s.pName, pCat: s.pCat, pPhone: s.pPhone, pAddr: s.pAddr, pDesc: s.pDesc, pErr: s.pErr,
+      catOptions: catOptions, benefits: benefits,
+      onPName: (e) => this.setState({ pName: e.target.value }),
+      onPCat: (e) => this.setState({ pCat: e.target.value }),
+      onPPhone: (e) => this.setState({ pPhone: e.target.value }),
+      onPAddr: (e) => this.setState({ pAddr: e.target.value }),
+      onPDesc: (e) => this.setState({ pDesc: e.target.value }),
+      sendPartner: () => {
+        if (!(s.pName || '').trim() || !s.pCat || !(s.pPhone || '').trim()) { this.setState({ pErr: 'Preencha nome, categoria e telefone.' }); return; }
+        this.setState({ pSent: true, pNameShown: s.pName.trim(), pErr: '' });
+      },
+      partnerDone: () => this.go('home', { pSent: false, pName: '', pCat: '', pPhone: '', pAddr: '', pDesc: '' }),
+      // suporte
+      faq: faq,
+      supportWa: () => this.say('Protótipo: abriria o WhatsApp do suporte.'),
+      supportMail: () => this.say('Protótipo: abriria o e-mail para o suporte.'),
+      // barra
+      tabs: tabs
+    };
+  }
+}
+window.__bootApp(Component);
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
